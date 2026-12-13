@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f4f7f6">
+<title>重要生产资料价格波动分群与异常识别 · 演讲主页</title>
+<link rel="stylesheet" href="./assets/landing.css">
+</head>
+<body>
+<main id="landing">
+  <div class="page">
+    <header class="masthead">
+      <span class="mark" aria-hidden="true"></span>数据挖掘课程汇报
+    </header>
+    <div class="layout">
+      <section class="intro" aria-labelledby="title">
+        <p class="dateline" lang="en">2026 <span></span> 国家统计局 · 50 种商品</p>
+        <h1 id="title">重要生产资料价格<br><em>波动分群与异常识别</em></h1>
+        <p class="edition">2026 年 1—11 月旬度监测数据<span aria-hidden="true"> / </span>26 页演讲 · 逐字稿可编辑</p>
+      </section>
+      <form class="entry" id="entry-form">
+        <h2>进入演讲</h2>
+        <fieldset>
+          <legend>选择角色</legend>
+          <label class="role" for="as-projector">
+            <input type="radio" id="as-projector" name="role" value="projector" checked>
+            <span class="role-icon projector" aria-hidden="true"></span>
+            <span class="role-text"><strong>投影器</strong><small>全屏显示幻灯片，跟随演讲者翻页</small></span>
+            <span class="radio-mark" aria-hidden="true"></span>
+          </label>
+          <label class="role" for="as-speaker">
+            <input type="radio" id="as-speaker" name="role" value="speaker">
+            <span class="role-icon speaker" aria-hidden="true"></span>
+            <span class="role-text"><strong>演讲者</strong><small>查看并编辑逐字稿，控制幻灯片翻页</small></span>
+            <span class="radio-mark" aria-hidden="true"></span>
+          </label>
+        </fieldset>
+        <button class="enter" id="enter" type="submit"><span id="enter-label">进入投影器</span><span aria-hidden="true">→</span></button>
+        <p class="note">无需密码 · 逐字稿支持多人同步编辑，断网时保存在本机</p>
+      </form>
+    </div>
+    <footer class="foot">
+      <span>马晓玉 · 杨欢</span>
+      <span>幻灯片为原始 PPT 逐页导出，版式与内容未做改动</span>
+    </footer>
+  </div>
+</main>
+<script>
+  (function () {
+    var form = document.getElementById('entry-form');
+    var label = document.getElementById('enter-label');
+    var radios = document.querySelectorAll('input[name="role"]');
+
+    function currentRole() {
+      return document.querySelector('input[name="role"]:checked').value;
+    }
+    function syncLabel() {
+      label.textContent = currentRole() === 'speaker' ? '进入演讲者模式' : '进入投影器';
+    }
+    radios.forEach(function (input) { input.addEventListener('change', syncLabel); });
+    syncLabel();
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      location.href = './deck.html?role=' + currentRole() + '&start=1';
+    });
+  })();
+</script>
+</body>
+</html>
