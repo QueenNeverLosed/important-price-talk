@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>重要生产资料价格波动分群与异常识别 · 演讲</title>
+<link rel="stylesheet" href="./assets/deck.css">
+</head>
+<body>
+<header id="topbar">
+  <a class="back" href="./index.html">← 返回主页</a>
+  <span class="brand">重要生产资料价格波动分群与异常识别</span>
+  <div class="meta">
+    <span id="page-count" aria-live="polite">1 / 26</span>
+    <button id="fs" type="button" title="全屏（F）">全屏</button>
+  </div>
+</header>
+
+<main id="stage">
+  <figure class="slide-wrap">
+    <img id="slide" alt="" draggable="false">
+  </figure>
+  <div id="progress" aria-hidden="true"><i></i></div>
+  <div id="hint" aria-hidden="true">← → 翻页 · F 全屏</div>
+</main>
+
+<aside id="panel" hidden>
+  <div class="panel-head">
+    <div class="pos">第 <b id="page-no">1</b> / 26 页</div>
+    <div class="timing"><span class="chip" id="rec-time"></span></div>
+  </div>
+  <h2 id="slide-title"></h2>
+  <div class="cue">
+    <span class="cue-label">讲述提示</span>
+    <p id="cue"></p>
+  </div>
+  <div class="script">
+    <div class="script-head">
+      <label for="notes">逐字稿 · 可直接编辑</label>
+      <span class="status-group"><span id="sync-state" aria-live="polite">正在准备同步…</span><span id="save-state" aria-live="polite">已保存</span></span>
+    </div>
+    <textarea id="notes" spellcheck="false" aria-label="本页逐字稿，可直接编辑"></textarea>
+  </div>
+  <div class="panel-actions">
+    <button id="reset-page" type="button">恢复本页原稿</button>
+    <button id="export" type="button">导出全部逐字稿</button>
+  </div>
+  <div class="nav">
+    <button id="prev" type="button">← 上一页</button>
+    <span class="nav-hint">← → 或空格翻页</span>
+    <button id="next" type="button">下一页 →</button>
+  </div>
+  <div id="dots" role="group" aria-label="快速跳转"></div>
+  <div class="panel-foot">
+    <div class="clock-wrap">
+      <span class="clock" id="clock">00:00</span>
+      <button id="timer-toggle" type="button">暂停</button>
+    </div>
+    <button id="open-projector" type="button" class="ghost">打开投影器窗口</button>
+  </div>
+</aside>
+
+<script src="./assets/sync.js"></script>
+<script src="./notes-data.js"></script>
+<script src="./assets/deck.js"></script>
+</body>
+</html>
